@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Circle, ChevronDown, ChevronUp } from 'lucide-react';
 import { ETIQUETTE_GUIDES } from '../data/etiquette';
 import { SpeakButton } from '../components/SpeakButton';
+import { BoguDiagram, ShinaiDiagram } from '../components/diagrams/ShinaiBoguDiagram';
 
 export const EtiquetteView: React.FC = () => {
   const [openId, setOpenId] = useState<string>(ETIQUETTE_GUIDES[0].id);
@@ -53,6 +54,18 @@ export const EtiquetteView: React.FC = () => {
 
               {isOpen && (
                 <div className="border-t border-slate-100 p-4 space-y-2.5">
+                  {guide.image && (
+                    <div className="overflow-hidden rounded-xl border border-slate-100 bg-white">
+                      <img
+                        src={guide.image}
+                        alt={guide.title}
+                        loading="lazy"
+                        className="mx-auto h-44 w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  {guide.diagram === 'shinai' && <ShinaiDiagram />}
+                  {guide.diagram === 'bogu' && <BoguDiagram />}
                   {guide.steps.map((step, idx) => {
                     const key = `${guide.id}-${idx}`;
                     const done = Boolean(checked[key]);

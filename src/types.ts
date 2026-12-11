@@ -11,6 +11,15 @@ export type TermCategory =
 
 export type TermLevel = 1 | 2 | 3;
 
+export type FootworkDiagramKey =
+  | 'suri-ashi'
+  | 'surikomi'
+  | 'okuri-ashi'
+  | 'ayumi-ashi'
+  | 'fumikomi'
+  | 'hiraki-ashi'
+  | 'tsugi-ashi';
+
 export interface KendoTerm {
   id: string;
   romaji: string;
@@ -23,6 +32,8 @@ export interface KendoTerm {
   category: TermCategory;
   level: TermLevel;
   quizDistractorGroup?: string;
+  image?: string;
+  footworkDiagram?: FootworkDiagramKey;
 }
 
 export interface JapaneseNumber {
@@ -64,6 +75,7 @@ export interface KendoKata {
   steps: KataStep[];
   commonMistakes: string[];
   quiz: KataQuizQuestion[];
+  image?: string;
 }
 
 export interface EtiquetteStep {
@@ -81,6 +93,8 @@ export interface EtiquetteGuide {
   when: string;
   steps: EtiquetteStep[];
   tips?: string[];
+  image?: string;
+  diagram?: 'shinai' | 'bogu';
 }
 
 export interface MasteryEntry {

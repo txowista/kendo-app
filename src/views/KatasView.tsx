@@ -95,6 +95,16 @@ export const KatasView: React.FC = () => {
             {selectedKata.summary}
           </p>
 
+          {selectedKata.image && (
+            <div className="mt-3 overflow-hidden rounded-xl border border-slate-100 bg-white">
+              <img
+                src={selectedKata.image}
+                alt={selectedKata.japaneseName}
+                className="mx-auto h-44 w-full object-contain sm:h-52"
+              />
+            </div>
+          )}
+
           {/* Initial Kamae */}
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="rounded-xl bg-slate-50 p-2.5 text-xs">
@@ -381,6 +391,14 @@ export const KatasView: React.FC = () => {
 
         {showProtocol && (
           <div className="space-y-3 border-t border-slate-100 p-4 text-xs">
+            <div className="overflow-hidden rounded-xl border border-slate-100 bg-white">
+              <img
+                src="./images/reiho-sonkyo.webp"
+                alt="Saludo y Sonkyo en Kata"
+                loading="lazy"
+                className="mx-auto h-36 w-full object-contain"
+              />
+            </div>
             {KATA_COMMON_PROTOCOL.opening.map((step) => (
               <div key={step.title} className="rounded-xl bg-slate-50 p-3">
                 <div className="flex items-center justify-between gap-2">
@@ -416,24 +434,34 @@ export const KatasView: React.FC = () => {
                 key={kata.id}
                 type="button"
                 onClick={() => openKata(kata)}
-                className="w-full rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-400 active:scale-[0.99]"
+                className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition hover:border-indigo-400 active:scale-[0.99]"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-indigo-700">
-                    {kata.japaneseName}
-                  </span>
-                  {active && (
-                    <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
-                      Activa
+                {kata.image && (
+                  <img
+                    src={kata.image}
+                    alt={kata.japaneseName}
+                    loading="lazy"
+                    className="h-16 w-20 shrink-0 rounded-xl border border-slate-100 bg-white object-contain"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-indigo-700">
+                      {kata.japaneseName}
                     </span>
-                  )}
+                    {active && (
+                      <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+                        Activa
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold text-slate-900">
+                    {kata.titleEs}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500 line-clamp-2">
+                    {kata.summary}
+                  </p>
                 </div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900">
-                  {kata.titleEs}
-                </div>
-                <p className="mt-1 text-xs text-slate-500 line-clamp-2">
-                  {kata.summary}
-                </p>
               </button>
             );
           })}
@@ -453,24 +481,34 @@ export const KatasView: React.FC = () => {
                 key={kata.id}
                 type="button"
                 onClick={() => openKata(kata)}
-                className="w-full rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-400 active:scale-[0.99]"
+                className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition hover:border-indigo-400 active:scale-[0.99]"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-indigo-700">
-                    {kata.japaneseName}
-                  </span>
-                  {active && (
-                    <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
-                      Activa
+                {kata.image && (
+                  <img
+                    src={kata.image}
+                    alt={kata.japaneseName}
+                    loading="lazy"
+                    className="h-16 w-20 shrink-0 rounded-xl border border-slate-100 bg-white object-contain"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-indigo-700">
+                      {kata.japaneseName}
                     </span>
-                  )}
+                    {active && (
+                      <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+                        Activa
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold text-slate-900">
+                    {kata.titleEs}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500 line-clamp-2">
+                    {kata.summary}
+                  </p>
                 </div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900">
-                  {kata.titleEs}
-                </div>
-                <p className="mt-1 text-xs text-slate-500 line-clamp-2">
-                  {kata.summary}
-                </p>
               </button>
             );
           })}

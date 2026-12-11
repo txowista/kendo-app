@@ -3,6 +3,7 @@ import { ChevronLeft, RotateCw } from 'lucide-react';
 import { KENDO_TERMS, TERM_CATEGORY_LABELS } from '../../data/terms';
 import { useKendoStore, type AnswerQuality } from '../../store/useKendoStore';
 import { SpeakButton } from '../SpeakButton';
+import { FootworkDiagram } from '../diagrams/FootworkDiagram';
 import type { TermCategory } from '../../types';
 
 interface Props {
@@ -157,6 +158,20 @@ export const FlashcardsGame: React.FC<Props> = ({ onBack }) => {
                 {term.tip && (
                   <div className="rounded-xl bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
                     💡 {term.tip}
+                  </div>
+                )}
+                {term.footworkDiagram && (
+                  <div className="pt-1">
+                    <FootworkDiagram type={term.footworkDiagram} compact />
+                  </div>
+                )}
+                {term.image && (
+                  <div className="overflow-hidden rounded-xl border border-slate-100 bg-white">
+                    <img
+                      src={term.image}
+                      alt={term.romaji}
+                      className="mx-auto h-32 w-full object-contain"
+                    />
                   </div>
                 )}
               </div>

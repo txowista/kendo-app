@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Search, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search, Sparkles, X } from 'lucide-react';
 import { KENDO_TERMS, TERM_CATEGORY_LABELS } from '../data/terms';
 import { useKendoStore } from '../store/useKendoStore';
 import { SpeakButton } from '../components/SpeakButton';
+import { FootworkDiagram } from '../components/diagrams/FootworkDiagram';
 import type { TermCategory, TermLevel } from '../types';
 
 export const DojoView: React.FC = () => {
@@ -11,6 +12,9 @@ export const DojoView: React.FC = () => {
   const [levelFilter, setLevelFilter] = useState<'all' | TermLevel>('all');
   const [catFilter, setCatFilter] = useState<'all' | TermCategory>('all');
   const [showFormula, setShowFormula] = useState(false);
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt: string } | null>(
+    null
+  );
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -219,6 +223,29 @@ export const DojoView: React.FC = () => {
                   💡 {term.tip}
                 </div>
               )}
+
+              {term.footworkDiagram && (
+                <div className="mt-3">
+                  <FootworkDiagram type={term.footworkDiagram} />
+                </div>
+              )}
+
+              {term.image && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomImage({ src: term.image!, alt: term.romaji })
+                  }
+                  className="mt-3 block w-full overflow-hidden rounded-xl border border-slate-100 bg-white transition hover:border-indigo-300"
+                >
+                  <img
+                    src={term.image}
+                    alt={term.romaji}
+                    loading="lazy"
+                    className="mx-auto h-40 w-full object-contain"
+                  />
+                </button>
+              )}
             </article>
           );
         })}
@@ -229,6 +256,37 @@ export const DojoView: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Tap-to-zoom modal */}
+      {zoomImage && (
+        <div
+          onClick={() => setZoomImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg rounded-3xl bg-white p-4 shadow-xl"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-extrabold text-slate-900">
+                {zoomImage.alt}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomImage(null)}
+                className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src={zoomImage.src}
+              alt={zoomImage.alt}
+              className="w-full rounded-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

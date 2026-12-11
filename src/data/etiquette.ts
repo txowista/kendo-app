@@ -3,6 +3,7 @@ import type { EtiquetteGuide } from '../types';
 export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
   {
     id: 'reiho-class',
+    image: './images/reiho-seiza.webp',
     title: 'Inicio y fin de clase (Reihō)',
     japaneseTitle: '礼法 · 黙想',
     subtitle: 'Secuencia exacta al empezar y terminar el entrenamiento',
@@ -58,6 +59,7 @@ export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
   },
   {
     id: 'shinai-carry',
+    image: './images/shinai-carry.webp',
     title: 'Cómo llevar el Shinai (Sage-tō y Tai-tō)',
     japaneseTitle: '提げ刀 · 帯刀',
     subtitle: 'Nunca arrastrar la punta ni pasar el shinai por encima de otros',
@@ -93,6 +95,7 @@ export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
   },
   {
     id: 'bogu-put-on',
+    diagram: 'bogu',
     title: 'Ponerse y quitarse el Bōgu (Men-tsuke / Men-tore)',
     japaneseTitle: '面着け · 面取れ',
     subtitle: 'Orden limpio para no atarte ni quedarte el último',
@@ -148,6 +151,7 @@ export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
   },
   {
     id: 'keiko-pair',
+    image: './images/reiho-sonkyo.webp',
     title: 'Protocolo con pareja (Sonkyo y saludo de combate)',
     japaneseTitle: '蹲踞 · 抜き刀 · 納め刀',
     subtitle: 'Lo que haces cada vez que cambias de compañero (Motodachi)',
@@ -190,6 +194,7 @@ export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
   },
   {
     id: 'shinai-parts',
+    diagram: 'shinai',
     title: 'Partes del Shinai y zonas válidas (Yūkō-datotsu)',
     japaneseTitle: '竹刀の部位 · 有効打突',
     subtitle: 'Qué parte de tu shinai tiene que golpear y qué tienes que cuidar',

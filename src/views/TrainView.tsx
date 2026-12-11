@@ -50,36 +50,46 @@ export const TrainView: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-            Entrenar reflejos
-          </h1>
-          <p className="text-xs text-slate-500">
-            Sesiones rápidas de 1–2 min para reaccionar en clase sin mirar al de al lado.
-          </p>
+      {/* Visual Hero Card */}
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+              Entrenar reflejos
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Sesiones de 1–2 min para reaccionar en clase sin mirar al de al lado.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setPreferences({ audioEnabled: !state.preferences.audioEnabled })
+            }
+            title="Activar/desactivar voz automática en juegos"
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+              state.preferences.audioEnabled
+                ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
+                : 'border-slate-200 bg-white text-slate-500'
+            }`}
+          >
+            {state.preferences.audioEnabled ? (
+              <Volume2 className="h-3.5 w-3.5" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+            {state.preferences.audioEnabled ? 'Voz auto' : 'Silencio'}
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            setPreferences({ audioEnabled: !state.preferences.audioEnabled })
-          }
-          title="Activar/desactivar voz automática en juegos"
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
-            state.preferences.audioEnabled
-              ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
-              : 'border-slate-200 bg-white text-slate-500'
-          }`}
-        >
-          {state.preferences.audioEnabled ? (
-            <Volume2 className="h-3.5 w-3.5" />
-          ) : (
-            <VolumeX className="h-3.5 w-3.5" />
-          )}
-          {state.preferences.audioEnabled ? 'Voz auto' : 'Silencio'}
-        </button>
+        <div className="mt-3 overflow-hidden rounded-2xl border border-slate-100 bg-white">
+          <img
+            src="./images/waza-kirikaeshi.webp"
+            alt="Práctica de kendo con bōgu"
+            className="h-36 w-full object-contain sm:h-40"
+          />
+        </div>
       </div>
 
       {/* Compact stats bar */}

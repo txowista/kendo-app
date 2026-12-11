@@ -177,7 +177,7 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
 
   const targetZoneClass = (zoneId: TargetZonePrompt['id']) => {
     if (selectedId === null) {
-      return 'fill-indigo-100/80 stroke-indigo-500 hover:fill-indigo-200 cursor-pointer';
+      return 'fill-indigo-50/90 stroke-indigo-500 hover:fill-indigo-200 cursor-pointer transition-colors';
     }
     if (zoneId === targetPrompt.id) {
       return 'fill-emerald-400/90 stroke-emerald-700';
@@ -392,63 +392,124 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
           <p className="mb-2 text-center text-[11px] font-medium text-slate-500">
             El compañero te mira de frente: <strong>su derecha (Migi)</strong> está a tu izquierda.
           </p>
-          <div className="mx-auto max-w-[270px]">
-            <svg viewBox="0 0 260 285" className="w-full h-auto select-none">
+          <div className="mx-auto max-w-[280px]">
+            <svg viewBox="0 0 260 295" className="w-full h-auto select-none">
               {/* Perspective labels */}
-              <text x="14" y="20" className="fill-slate-400 text-[10px] font-semibold">
+              <text x="12" y="18" className="fill-slate-400 text-[9.5px] font-bold">
                 SU DERECHA
               </text>
-              <text x="176" y="20" className="fill-slate-400 text-[10px] font-semibold">
+              <text x="180" y="18" className="fill-slate-400 text-[9.5px] font-bold">
                 SU IZQUIERDA
               </text>
 
-              {/* Torso / Dō outline */}
-              <rect
-                x="72"
-                y="112"
-                width="116"
-                height="118"
-                rx="18"
-                className="fill-slate-100 stroke-slate-300"
-                strokeWidth="2"
-              />
-              {/* Tare skirt */}
+              {/* Shoulders / Kendōgi silhouette */}
               <path
-                d="M72 225 L188 225 L196 272 L64 272 Z"
-                className="fill-slate-200/70 stroke-slate-300"
-                strokeWidth="2"
+                d="M52 126 Q72 106 130 106 Q188 106 208 126 L216 172 L44 172 Z"
+                className="fill-indigo-950/15 stroke-slate-300"
+                strokeWidth="1.5"
               />
 
-              {/* Men base */}
-              <ellipse
-                cx="130"
-                cy="64"
-                rx="38"
-                ry="42"
-                className="fill-slate-100 stroke-slate-300"
+              {/* Men-dare (shoulder flaps of Men) */}
+              <path
+                d="M84 62 Q78 96 62 118 L86 122 Q96 102 98 82 Z"
+                className="fill-indigo-900/80 stroke-slate-700"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M176 62 Q182 96 198 118 L174 122 Q164 102 162 82 Z"
+                className="fill-indigo-900/80 stroke-slate-700"
+                strokeWidth="1.5"
+              />
+
+              {/* Men outer dome */}
+              <path
+                d="M88 64 Q88 22 130 22 Q172 22 172 64 L168 96 Q130 106 92 96 Z"
+                className="fill-indigo-950/90 stroke-slate-700"
+                strokeWidth="1.8"
+              />
+
+              {/* Mengane (face grille) */}
+              <rect
+                x="104"
+                y="50"
+                width="52"
+                height="40"
+                rx="14"
+                className="fill-slate-50 stroke-slate-600"
+                strokeWidth="1.8"
+              />
+              <line x1="107" y1="60" x2="153" y2="60" className="stroke-slate-400" strokeWidth="1.4" />
+              <line x1="105" y1="68" x2="155" y2="68" className="stroke-slate-400" strokeWidth="1.4" />
+              <line x1="106" y1="76" x2="154" y2="76" className="stroke-slate-400" strokeWidth="1.4" />
+              <line x1="110" y1="84" x2="150" y2="84" className="stroke-slate-400" strokeWidth="1.4" />
+              <line x1="130" y1="51" x2="130" y2="89" className="stroke-slate-300" strokeWidth="1.4" />
+
+              {/* Dō chest plate & Mune collar */}
+              <rect
+                x="72"
+                y="120"
+                width="116"
+                height="110"
+                rx="16"
+                className="fill-slate-800 stroke-slate-900"
                 strokeWidth="2"
               />
-              {/* Men grille lines */}
-              <line x1="104" y1="62" x2="156" y2="62" className="stroke-slate-300" strokeWidth="1.5" />
-              <line x1="102" y1="70" x2="158" y2="70" className="stroke-slate-300" strokeWidth="1.5" />
-              <line x1="104" y1="78" x2="156" y2="78" className="stroke-slate-300" strokeWidth="1.5" />
+              <path
+                d="M84 120 L176 120 L168 140 L92 140 Z"
+                className="fill-indigo-950 stroke-indigo-700"
+                strokeWidth="1.2"
+              />
+
+              {/* Tare belt & 3 panels */}
+              <rect
+                x="70"
+                y="226"
+                width="120"
+                height="12"
+                rx="4"
+                className="fill-indigo-950 stroke-slate-700"
+                strokeWidth="1.5"
+              />
+              <rect x="64" y="238" width="38" height="44" rx="5" className="fill-indigo-900/90 stroke-slate-700" strokeWidth="1.5" />
+              <rect x="107" y="238" width="46" height="46" rx="5" className="fill-indigo-900/90 stroke-slate-700" strokeWidth="1.5" />
+              <rect x="158" y="238" width="38" height="44" rx="5" className="fill-indigo-900/90 stroke-slate-700" strokeWidth="1.5" />
+
+              {/* Subtle shinai center line in Chūdan */}
+              <line
+                x1="130"
+                y1="204"
+                x2="130"
+                y2="134"
+                className="stroke-amber-400/75"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <line
+                x1="120"
+                y1="190"
+                x2="140"
+                y2="190"
+                className="stroke-amber-600/80"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
 
               {/* SHOMEN target (top center of Men) */}
               <g onClick={() => handleAnswer('shomen')}>
                 <rect
-                  x="110"
+                  x="108"
                   y="24"
-                  width="40"
-                  height="28"
+                  width="44"
+                  height="26"
                   rx="8"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   className={targetZoneClass('shomen')}
                 />
                 <text
                   x="130"
-                  y="42"
+                  y="40"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[9px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[8.5px] font-extrabold"
                 >
                   SHŌMEN
                 </text>
@@ -457,45 +518,45 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
               {/* SAYU-MEN targets (left & right temples) */}
               <g onClick={() => handleAnswer('sayu-men')}>
                 <path
-                  d="M90 36 Q104 28 107 48 L98 62 Q86 52 90 36 Z"
-                  strokeWidth="2"
+                  d="M86 38 Q103 28 106 49 L96 63 Q82 54 86 38 Z"
+                  strokeWidth="2.2"
                   className={targetZoneClass('sayu-men')}
                 />
                 <path
-                  d="M170 36 Q156 28 153 48 L162 62 Q174 52 170 36 Z"
-                  strokeWidth="2"
+                  d="M174 38 Q157 28 154 49 L164 63 Q178 54 174 38 Z"
+                  strokeWidth="2.2"
                   className={targetZoneClass('sayu-men')}
                 />
                 <text
-                  x="72"
+                  x="76"
                   y="53"
                   textAnchor="end"
-                  className="pointer-events-none fill-slate-500 text-[9px] font-semibold"
+                  className="pointer-events-none fill-slate-600 text-[9px] font-bold"
                 >
                   Sayū
                 </text>
                 <text
-                  x="188"
+                  x="184"
                   y="53"
                   textAnchor="start"
-                  className="pointer-events-none fill-slate-500 text-[9px] font-semibold"
+                  className="pointer-events-none fill-slate-600 text-[9px] font-bold"
                 >
                   Sayū
                 </text>
               </g>
 
-              {/* TSUKI target (throat) */}
+              {/* TSUKI target (Tsuki-dare throat flap) */}
               <g onClick={() => handleAnswer('tsuki')}>
                 <path
-                  d="M110 98 L150 98 L145 124 Q130 130 115 124 Z"
-                  strokeWidth="2"
+                  d="M108 96 L152 96 L147 123 Q130 130 113 123 Z"
+                  strokeWidth="2.2"
                   className={targetZoneClass('tsuki')}
                 />
                 <text
                   x="130"
-                  y="116"
+                  y="114"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[9px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[9px] font-extrabold"
                 >
                   TSUKI
                 </text>
@@ -504,19 +565,19 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
               {/* MIGI-DO (opponent's right = left side of SVG) */}
               <g onClick={() => handleAnswer('migi-do')}>
                 <rect
-                  x="76"
-                  y="138"
-                  width="36"
-                  height="74"
+                  x="75"
+                  y="144"
+                  width="39"
+                  height="78"
                   rx="10"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   className={targetZoneClass('migi-do')}
                 />
                 <text
-                  x="94"
-                  y="178"
+                  x="94.5"
+                  y="186"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[9px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[9px] font-extrabold"
                 >
                   DŌ
                 </text>
@@ -525,27 +586,27 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
               {/* GYAKU-DO / HIDARI-DO (opponent's left = right side of SVG) */}
               <g onClick={() => handleAnswer('gyaku-do')}>
                 <rect
-                  x="148"
-                  y="138"
-                  width="36"
-                  height="74"
+                  x="146"
+                  y="144"
+                  width="39"
+                  height="78"
                   rx="10"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   className={targetZoneClass('gyaku-do')}
                 />
                 <text
-                  x="166"
-                  y="174"
+                  x="165.5"
+                  y="181"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[8.5px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[8.5px] font-extrabold"
                 >
                   GYAKU
                 </text>
                 <text
-                  x="166"
-                  y="185"
+                  x="165.5"
+                  y="192"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[8.5px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[8.5px] font-extrabold"
                 >
                   DŌ
                 </text>
@@ -554,47 +615,47 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
               {/* MIGI-KOTE (opponent's right wrist = left foreground) */}
               <g onClick={() => handleAnswer('migi-kote')}>
                 <rect
-                  x="18"
+                  x="16"
                   y="148"
-                  width="46"
-                  height="42"
-                  rx="12"
-                  strokeWidth="2"
+                  width="48"
+                  height="46"
+                  rx="14"
+                  strokeWidth="2.2"
                   className={targetZoneClass('migi-kote')}
                 />
                 <text
-                  x="41"
-                  y="167"
+                  x="40"
+                  y="169"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[9px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[9px] font-extrabold"
                 >
                   MIGI
                 </text>
                 <text
-                  x="41"
-                  y="178"
+                  x="40"
+                  y="180"
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-800 text-[9px] font-bold"
+                  className="pointer-events-none fill-slate-900 text-[9px] font-extrabold"
                 >
                   KOTE
                 </text>
               </g>
 
-              {/* Left kote (decorative non-target / secondary wrist) */}
+              {/* Left kote (secondary non-target wrist) */}
               <rect
                 x="196"
-                y="156"
-                width="44"
-                height="36"
-                rx="12"
-                className="fill-slate-100 stroke-slate-300"
+                y="154"
+                width="46"
+                height="40"
+                rx="13"
+                className="fill-indigo-950/80 stroke-slate-600"
                 strokeWidth="1.5"
               />
               <text
-                x="218"
+                x="219"
                 y="177"
                 textAnchor="middle"
-                className="pointer-events-none fill-slate-400 text-[8px] font-semibold"
+                className="pointer-events-none fill-slate-200 text-[7.5px] font-semibold"
               >
                 Hidari Kote
               </text>

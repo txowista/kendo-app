@@ -101,6 +101,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
+    image: './images/reiho-seiza.webp',
   },
   {
     id: 'ord-mokuso',
@@ -196,6 +197,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
+    image: './images/reiho-sonkyo.webp',
   },
   {
     id: 'ord-hajime',
@@ -327,6 +329,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
+    image: './images/shinai-carry.webp',
   },
   {
     id: 'ord-taito',
@@ -339,6 +342,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
+    image: './images/shinai-carry.webp',
   },
 
   // ==================== FOOTWORK (Level 1) ====================
@@ -354,6 +358,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 1,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'suri-ashi',
   },
   {
     id: 'foot-surikomi',
@@ -367,6 +372,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 1,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'surikomi',
   },
   {
     id: 'foot-okuri-ashi',
@@ -380,6 +386,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 1,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'okuri-ashi',
   },
   {
     id: 'foot-fumikomi-ashi',
@@ -393,6 +400,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 1,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'fumikomi',
   },
   {
     id: 'foot-ayumi-ashi',
@@ -406,6 +414,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 1,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'ayumi-ashi',
   },
   {
     id: 'foot-hiraki-ashi',
@@ -419,6 +428,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 2,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'hiraki-ashi',
   },
   {
     id: 'foot-tsugi-ashi',
@@ -431,6 +441,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'footwork',
     level: 2,
     quizDistractorGroup: 'footwork',
+    footworkDiagram: 'tsugi-ashi',
   },
 
   // ==================== SUBURI & RHYTHMS (Level 1) ====================
@@ -575,6 +586,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'kamae',
+    image: './images/kamae-chudan.webp',
   },
   {
     id: 'kam-shomen',
@@ -673,6 +685,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
+    image: './images/kamae-jodan.webp',
   },
   {
     id: 'kam-gedan',
@@ -685,6 +698,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
+    image: './images/kamae-gedan.webp',
   },
   {
     id: 'kam-hasso',
@@ -697,6 +711,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
+    image: './images/kamae-hasso-waki.webp',
   },
   {
     id: 'kam-waki',
@@ -709,6 +724,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
+    image: './images/kamae-hasso-waki.webp',
   },
 
   // ==================== DRILLS (Level 1-2) ====================
@@ -736,6 +752,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'drills',
     level: 1,
     quizDistractorGroup: 'drill',
+    image: './images/waza-kirikaeshi.webp',
   },
   {
     id: 'drl-uchikomi',
@@ -965,6 +982,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_oji',
+    image: './images/kata-1-ipponme.webp',
   },
   {
     id: 'waz-men-nuki-do',
