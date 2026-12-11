@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Search, Sparkles, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search, Sparkles, X, ZoomIn } from 'lucide-react';
 import { KENDO_TERMS, TERM_CATEGORY_LABELS } from '../data/terms';
 import { useKendoStore } from '../store/useKendoStore';
 import { SpeakButton } from '../components/SpeakButton';
@@ -7,6 +7,19 @@ import { FootworkDiagram } from '../components/diagrams/FootworkDiagram';
 import { KamaeGallery } from '../components/visuals/KamaeGallery';
 import { KirikaeshiGuide } from '../components/diagrams/KirikaeshiGuide';
 import type { TermCategory, TermLevel } from '../types';
+
+const TALL_GUIDE_PATTERNS = [
+  'guide-hiki-',
+  'guide-kote-nuki-',
+  'guide-men-nuki-',
+  'guide-kirikaeshi-flow',
+  'guide-datotsu-bui',
+  'guide-hakama',
+];
+
+function isTallDiagram(src: string): boolean {
+  return TALL_GUIDE_PATTERNS.some((p) => src.includes(p));
+}
 
 export type DojoSection = 'dictionary' | 'kamae' | 'kirikaeshi';
 
@@ -284,14 +297,20 @@ export const DojoView: React.FC<DojoViewProps> = ({
                   onClick={() =>
                     setZoomImage({ src: term.image!, alt: term.romaji })
                   }
-                  className="mt-3 block w-full overflow-hidden rounded-xl border border-slate-100 bg-white transition hover:border-indigo-300"
+                  className="mt-3 block w-full overflow-hidden rounded-xl border border-slate-100 bg-white p-2 text-center transition hover:border-indigo-300"
                 >
                   <img
                     src={term.image}
                     alt={term.romaji}
                     loading="lazy"
-                    className="mx-auto h-40 w-full object-contain"
+                    className={`mx-auto w-full object-contain ${
+                      isTallDiagram(term.image) ? 'max-h-[440px]' : 'h-44'
+                    }`}
                   />
+                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+                    <ZoomIn className="h-3 w-3" />
+                    Toca para ampliar
+                  </span>
                 </button>
               )}
             </article>
@@ -332,7 +351,7 @@ export const DojoView: React.FC<DojoViewProps> = ({
             <img
               src={zoomImage.src}
               alt={zoomImage.alt}
-              className="w-full rounded-2xl object-contain"
+              className="mx-auto max-h-[78vh] w-full rounded-2xl object-contain"
             />
           </div>
         </div>

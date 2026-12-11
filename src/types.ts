@@ -76,6 +76,7 @@ export interface KendoKata {
   commonMistakes: string[];
   quiz: KataQuizQuestion[];
   image?: string;
+  sequenceImage?: string;
 }
 
 export interface EtiquetteStep {

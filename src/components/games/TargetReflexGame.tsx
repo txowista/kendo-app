@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, ChevronLeft, Eye, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookImage, ChevronLeft, Eye, RotateCcw, Volume2, X } from 'lucide-react';
 import { useKendoStore } from '../../store/useKendoStore';
 import { playBeatTone, speakJapanese } from '../../utils/speech';
 import { SpeakButton } from '../SpeakButton';
@@ -116,6 +116,7 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
   const [streak, setStreak] = useState(0);
   const [roundCount, setRoundCount] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const [showRefModal, setShowRefModal] = useState(false);
 
   const activeKana = subMode === 'directions' ? dirPrompt.kana : targetPrompt.kana;
 
@@ -389,9 +390,19 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
         </div>
       ) : (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="mb-2 text-center text-[11px] font-medium text-slate-500">
-            El compañero te mira de frente: <strong>su derecha (Migi)</strong> está a tu izquierda.
-          </p>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-[11px] font-medium text-slate-500">
+              El compañero te mira de frente: <strong>su derecha (Migi)</strong> está a tu izquierda.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowRefModal(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700 hover:bg-indigo-100"
+            >
+              <BookImage className="h-3 w-3" />
+              Ver chuleta
+            </button>
+          </div>
           <div className="mx-auto max-w-[280px]">
             <svg viewBox="0 0 260 295" className="w-full h-auto select-none">
               {/* Perspective labels */}
@@ -695,6 +706,37 @@ export const TargetReflexGame: React.FC<Props> = ({ onBack }) => {
             >
               Siguiente
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Datotsu-bui reference modal */}
+      {showRefModal && (
+        <div
+          onClick={() => setShowRefModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-3xl bg-white p-4 shadow-xl"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-extrabold text-slate-900">
+                Chuleta Datotsu-bui (zonas válidas)
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowRefModal(false)}
+                className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src="./images/guide-datotsu-bui.webp"
+              alt="Zonas válidas de golpeo Datotsu-bui"
+              className="mx-auto max-h-[70vh] w-full rounded-2xl object-contain"
+            />
           </div>
         </div>
       )}

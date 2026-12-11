@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, X, ZoomIn } from 'lucide-react';
 import { playBeatTone } from '../../utils/speech';
 import { SpeakButton } from '../SpeakButton';
 
@@ -176,6 +176,7 @@ export const KirikaeshiGuide: React.FC = () => {
   const [stepIdx, setStepIdx] = useState(0);
   const [playingRhythm, setPlayingRhythm] = useState(false);
   const [activeBeat, setActiveBeat] = useState<number | null>(null);
+  const [zoomFlow, setZoomFlow] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   const stopRhythm = () => {
@@ -421,6 +422,56 @@ export const KirikaeshiGuide: React.FC = () => {
           </div>
         </div>
       </div>
+      {/* Full Kirikaeshi Flow Diagram from manual */}
+      <button
+        type="button"
+        onClick={() => setZoomFlow(true)}
+        className="block w-full rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:border-indigo-300"
+      >
+        <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold text-slate-800">
+          <span>Esquema completo de Kirikaeshi</span>
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+            <ZoomIn className="h-3 w-3" />
+            Ampliar
+          </span>
+        </div>
+        <img
+          src="./images/guide-kirikaeshi-flow.webp"
+          alt="Esquema completo de Kirikaeshi"
+          loading="lazy"
+          className="mx-auto max-h-64 w-full object-contain"
+        />
+      </button>
+
+      {zoomFlow && (
+        <div
+          onClick={() => setZoomFlow(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg rounded-3xl bg-white p-4 shadow-xl"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-extrabold text-slate-900">
+                Secuencia completa · Kirikaeshi
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomFlow(false)}
+                className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src="./images/guide-kirikaeshi-flow.webp"
+              alt="Secuencia completa Kirikaeshi"
+              className="mx-auto max-h-[82vh] w-full rounded-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

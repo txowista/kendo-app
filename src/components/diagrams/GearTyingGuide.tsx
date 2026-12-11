@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { SpeakButton } from '../SpeakButton';
 
 type GearTab = 'hakama' | 'men' | 'bogu';
@@ -10,6 +10,7 @@ interface TyingStep {
   detail: string;
   tip: string;
   svgId: string;
+  image?: string;
 }
 
 const STEPS_BY_TAB: Record<GearTab, TyingStep[]> = {
@@ -29,6 +30,7 @@ const STEPS_BY_TAB: Record<GearTab, TyingStep[]> = {
         'Sujeta la parte delantera a la altura de la cintura/ombligo, lleva las cintas largas adelante → atrás cruzándolas planas en la lumbar, vuelve delante y haz un nudo plano bajo el vientre.',
       tip: 'Alisa bien las cintas sin retorcerlas para que no se claven bajo el Tare.',
       svgId: 'hakama-front',
+      image: './images/guide-hakama.webp',
     },
     {
       title: 'Paso 3 · Espalda y Koshi-ita (lengüeta Hera)',
@@ -37,6 +39,7 @@ const STEPS_BY_TAB: Record<GearTab, TyingStep[]> = {
         'Sube la placa trasera rígida (Koshi-ita) apoyándola firme sobre tu cintura baja e introduce la lengüeta de plástico/bambú (Hera) entre las cintas cruzadas para que no baile.',
       tip: 'Si el Koshi-ita queda suelto, toda la parte trasera de la Hakama se cae al moverte.',
       svgId: 'hakama-back',
+      image: './images/guide-hakama.webp',
     },
     {
       title: 'Paso 4 · Cintas traseras (Ushiro-himo) y remate',
@@ -45,6 +48,7 @@ const STEPS_BY_TAB: Record<GearTab, TyingStep[]> = {
         'Trae las cintas traseras hacia delante pasando por debajo del nudo delantero, haz un lazo plano (chō-musubi) centrado y mete las puntas sobrantes limpias hacia los lados.',
       tip: 'Revisa que el bajo de la Hakama quede justo a la altura de los tobillos (ni pisándolo ni demasiado corto).',
       svgId: 'hakama-tie',
+      image: './images/guide-hakama.webp',
     },
   ],
   men: [
@@ -338,6 +342,7 @@ const TyingSvg: React.FC<{ svgId: string }> = ({ svgId }) => {
 export const GearTyingGuide: React.FC = () => {
   const [tab, setTab] = useState<GearTab>('hakama');
   const [stepIdx, setStepIdx] = useState(0);
+  const [zoomedSrc, setZoomedSrc] = useState<string | null>(null);
 
   const steps = STEPS_BY_TAB[tab];
   const current = steps[stepIdx] ?? steps[0];
@@ -393,7 +398,55 @@ export const GearTyingGuide: React.FC = () => {
         <SpeakButton kana={current.kana} label="Oír" />
       </div>
 
-      <TyingSvg svgId={current.svgId} />
+      {current.image ? (
+        <button
+          type="button"
+          onClick={() => setZoomedSrc(current.image!)}
+          className="group relative block w-full overflow-hidden rounded-xl border border-slate-100 bg-white p-2 text-center hover:border-indigo-300"
+        >
+          <img
+            src={current.image}
+            alt={current.title}
+            className="mx-auto max-h-72 w-full object-contain"
+          />
+          <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+            <ZoomIn className="h-3 w-3" />
+            Toca para ampliar
+          </span>
+        </button>
+      ) : (
+        <TyingSvg svgId={current.svgId} />
+      )}
+
+      {zoomedSrc && (
+        <div
+          onClick={() => setZoomedSrc(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg rounded-3xl bg-white p-4 shadow-xl"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-extrabold text-slate-900">
+                Cómo atar la Hakama
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomedSrc(null)}
+                className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src={zoomedSrc}
+              alt="Cómo atar la Hakama"
+              className="w-full rounded-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
 
       <div className="rounded-xl bg-white p-3 text-xs border border-indigo-100 space-y-1.5">
         <div className="font-extrabold text-slate-900">{current.title}</div>

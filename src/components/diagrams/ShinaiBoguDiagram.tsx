@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChevronDown, ChevronUp, X, ZoomIn } from 'lucide-react';
 import { SpeakButton } from '../SpeakButton';
 
 interface PartInfo {
@@ -62,184 +63,72 @@ const SHINAI_PARTS: PartInfo[] = [
 
 export const ShinaiDiagram: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('monouchi');
+  const [zoomImg, setZoomImg] = useState<{ src: string; title: string } | null>(
+    null
+  );
+  const [showDatotsu, setShowDatotsu] = useState(false);
   const active =
     SHINAI_PARTS.find((p) => p.id === selectedId) ?? SHINAI_PARTS[1];
-
-  const zoneStroke = (id: string) =>
-    selectedId === id ? '#4338ca' : '#334155';
 
   return (
     <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-3.5 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-extrabold text-slate-900">
-          Anatomía del Shinai (toca cada parte)
+          Componentes del Shinai
         </span>
         <SpeakButton kana={active.kana} label="Oír" />
       </div>
 
-      <svg viewBox="0 0 320 92" className="w-full h-auto select-none">
-        {/* Tsuru string line along top */}
-        <line
-          x1="28"
-          y1="41"
-          x2="246"
-          y2="41"
-          stroke={selectedId === 'tsuru' ? '#d97706' : '#94a3b8'}
-          strokeWidth={selectedId === 'tsuru' ? '3' : '1.8'}
-          onClick={() => setSelectedId('tsuru')}
-          className="cursor-pointer"
+      <button
+        type="button"
+        onClick={() =>
+          setZoomImg({
+            src: './images/guide-shinai-parts.webp',
+            title: 'Componentes del Shinai',
+          })
+        }
+        className="block w-full overflow-hidden rounded-xl border border-slate-100 bg-white p-2 text-center hover:border-indigo-300"
+      >
+        <img
+          src="./images/guide-shinai-parts.webp"
+          alt="Componentes del Shinai"
+          className="mx-auto w-full object-contain"
         />
+        <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+          <ZoomIn className="h-3 w-3" />
+          Toca para ampliar
+        </span>
+      </button>
 
-        {/* Sakigawa (tip cap) */}
-        <rect
-          x="16"
-          y="42"
-          width="18"
-          height="10"
-          rx="4"
-          fill={selectedId === 'sakigawa' ? '#4338ca' : '#f8fafc'}
-          stroke={zoneStroke('sakigawa')}
-          strokeWidth="2"
-          onClick={() => setSelectedId('sakigawa')}
-          className="cursor-pointer"
-        />
-
-        {/* Monouchi (cutting zone) */}
-        <rect
-          x="34"
-          y="42"
-          width="74"
-          height="11"
-          fill={selectedId === 'monouchi' ? '#c7d2fe' : '#fef3c7'}
-          stroke={selectedId === 'monouchi' ? '#4338ca' : '#d97706'}
-          strokeWidth="2"
-          onClick={() => setSelectedId('monouchi')}
-          className="cursor-pointer"
-        />
-
-        {/* Nakayui leather tie */}
-        <rect
-          x="108"
-          y="40"
-          width="10"
-          height="15"
-          rx="2"
-          fill={selectedId === 'nakayui' ? '#4338ca' : '#1e293b'}
-          onClick={() => setSelectedId('nakayui')}
-          className="cursor-pointer"
-        />
-
-        {/* Bamboo body */}
-        <rect
-          x="118"
-          y="41"
-          width="124"
-          height="13"
-          fill="#f1f5f9"
-          stroke="#475569"
-          strokeWidth="1.6"
-        />
-
-        {/* Tsuba */}
-        <rect
-          x="242"
-          y="28"
-          width="7"
-          height="39"
-          rx="3"
-          fill={selectedId === 'tsuba' ? '#4338ca' : '#334155'}
-          onClick={() => setSelectedId('tsuba')}
-          className="cursor-pointer"
-        />
-
-        {/* Tsuka handle */}
-        <rect
-          x="249"
-          y="41"
-          width="55"
-          height="13"
-          rx="3"
-          fill={selectedId === 'tsuka' ? '#4338ca' : '#e2e8f0'}
-          stroke={zoneStroke('tsuka')}
-          strokeWidth="1.8"
-          onClick={() => setSelectedId('tsuka')}
-          className="cursor-pointer"
-        />
-
-        {/* Labels */}
-        <text
-          x="25"
-          y="22"
-          textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          fill={selectedId === 'sakigawa' ? '#4338ca' : '#475569'}
-          onClick={() => setSelectedId('sakigawa')}
-          className="cursor-pointer"
+      {zoomImg && (
+        <div
+          onClick={() => setZoomImg(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
         >
-          Sakigawa
-        </text>
-        <text
-          x="71"
-          y="74"
-          textAnchor="middle"
-          fontSize="9"
-          fontWeight="800"
-          fill={selectedId === 'monouchi' ? '#4338ca' : '#b45309'}
-          onClick={() => setSelectedId('monouchi')}
-          className="cursor-pointer"
-        >
-          Monouchi
-        </text>
-        <text
-          x="113"
-          y="22"
-          textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          fill={selectedId === 'nakayui' ? '#4338ca' : '#475569'}
-          onClick={() => setSelectedId('nakayui')}
-          className="cursor-pointer"
-        >
-          Nakayui
-        </text>
-        <text
-          x="175"
-          y="22"
-          textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          fill={selectedId === 'tsuru' ? '#d97706' : '#475569'}
-          onClick={() => setSelectedId('tsuru')}
-          className="cursor-pointer"
-        >
-          Tsuru (cuerda)
-        </text>
-        <text
-          x="245"
-          y="80"
-          textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          fill={selectedId === 'tsuba' ? '#4338ca' : '#475569'}
-          onClick={() => setSelectedId('tsuba')}
-          className="cursor-pointer"
-        >
-          Tsuba
-        </text>
-        <text
-          x="282"
-          y="22"
-          textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          fill={selectedId === 'tsuka' ? '#4338ca' : '#475569'}
-          onClick={() => setSelectedId('tsuka')}
-          className="cursor-pointer"
-        >
-          Tsuka
-        </text>
-      </svg>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl rounded-3xl bg-white p-4 shadow-xl"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-extrabold text-slate-900">
+                {zoomImg.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomImg(null)}
+                className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src={zoomImg.src}
+              alt={zoomImg.title}
+              className="mx-auto max-h-[75vh] w-full rounded-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Part pills */}
       <div className="flex flex-wrap gap-1">
@@ -263,6 +152,47 @@ export const ShinaiDiagram: React.FC = () => {
         <div className="font-extrabold text-indigo-800">{active.name}</div>
         <div className="mt-0.5 font-semibold text-slate-700">{active.summary}</div>
         <p className="mt-1 text-slate-600 leading-relaxed">{active.detail}</p>
+      </div>
+
+      {/* Collapsible Datotsu-bui target zones card */}
+      <div className="rounded-xl border border-indigo-100 bg-white overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowDatotsu((v) => !v)}
+          className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-extrabold text-slate-800"
+        >
+          <span>Zonas válidas de golpeo (Datotsu-bui)</span>
+          {showDatotsu ? (
+            <ChevronUp className="h-4 w-4 text-slate-400" />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-slate-400" />
+          )}
+        </button>
+        {showDatotsu && (
+          <div className="border-t border-slate-100 p-2">
+            <button
+              type="button"
+              onClick={() =>
+                setZoomImg({
+                  src: './images/guide-datotsu-bui.webp',
+                  title: 'Zonas válidas de golpeo (Datotsu-bui)',
+                })
+              }
+              className="block w-full text-center"
+            >
+              <img
+                src="./images/guide-datotsu-bui.webp"
+                alt="Zonas válidas de golpeo Datotsu-bui"
+                loading="lazy"
+                className="mx-auto max-h-64 w-full object-contain"
+              />
+              <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+                <ZoomIn className="h-3 w-3" />
+                Toca para ampliar
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

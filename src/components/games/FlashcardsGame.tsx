@@ -12,6 +12,17 @@ interface Props {
 
 type DeckType = 'due' | 'level1' | 'level2' | 'category';
 
+function isTallDiagram(src: string): boolean {
+  return (
+    src.includes('guide-hiki-') ||
+    src.includes('guide-kote-nuki-') ||
+    src.includes('guide-men-nuki-') ||
+    src.includes('guide-kirikaeshi-flow') ||
+    src.includes('guide-datotsu-bui') ||
+    src.includes('guide-hakama')
+  );
+}
+
 export const FlashcardsGame: React.FC<Props> = ({ onBack }) => {
   const { state, recordAnswer } = useKendoStore();
   const [deckType, setDeckType] = useState<DeckType>('due');
@@ -166,11 +177,13 @@ export const FlashcardsGame: React.FC<Props> = ({ onBack }) => {
                   </div>
                 )}
                 {term.image && (
-                  <div className="overflow-hidden rounded-xl border border-slate-100 bg-white">
+                  <div className="overflow-hidden rounded-xl border border-slate-100 bg-white p-1.5">
                     <img
                       src={term.image}
                       alt={term.romaji}
-                      className="mx-auto h-32 w-full object-contain"
+                      className={`mx-auto w-full object-contain ${
+                        isTallDiagram(term.image) ? 'max-h-64' : 'max-h-40'
+                      }`}
                     />
                   </div>
                 )}

@@ -599,6 +599,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-sayu-men',
@@ -611,6 +612,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-migi-kote',
@@ -624,6 +626,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-migi-do',
@@ -636,6 +639,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-gyaku-do',
@@ -648,6 +652,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-tsuki',
@@ -661,6 +666,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'target',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-datotsu-bui',
@@ -673,6 +679,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 1,
     quizDistractorGroup: 'kamae',
+    image: './images/guide-datotsu-bui.webp',
   },
   {
     id: 'kam-jodan',
@@ -752,7 +759,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'drills',
     level: 1,
     quizDistractorGroup: 'drill',
-    image: './images/waza-kirikaeshi.webp',
+    image: './images/guide-kirikaeshi-flow.webp',
   },
   {
     id: 'drl-uchikomi',
@@ -943,6 +950,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_hiki',
+    image: './images/guide-hiki-men.webp',
   },
   {
     id: 'waz-hiki-kote',
@@ -956,6 +964,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_hiki',
+    image: './images/guide-hiki-kote.webp',
   },
   {
     id: 'waz-hiki-do',
@@ -969,6 +978,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_hiki',
+    image: './images/guide-hiki-do.webp',
   },
   {
     id: 'waz-men-nuki-men',
@@ -996,6 +1006,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_oji',
+    image: './images/guide-men-nuki-do.webp',
   },
   {
     id: 'waz-kote-nuki-men',
@@ -1009,6 +1020,21 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'waza',
     level: 2,
     quizDistractorGroup: 'waza_oji',
+    image: './images/guide-kote-nuki-men.webp',
+  },
+  {
+    id: 'waz-kote-nuki-kote',
+    romaji: 'Kote-nuki-kote',
+    kana: 'こてぬきこて',
+    kanji: '小手抜き小手',
+    shortMeaning: 'Esquivar su Kote saliendo en Hiraki-ashi y responder Kote',
+    dojoAction:
+      'Cuando ataca a tu Kote, levanta las manos y desplázate en Hiraki-ashi para esquivar el golpe, cayendo inmediatamente sobre su Migi-kote.',
+    breakdown: 'Kote (ataque rival) + Nuki (esquivar) + Kote (tu golpe)',
+    category: 'waza',
+    level: 2,
+    quizDistractorGroup: 'waza_oji',
+    image: './images/guide-kote-nuki-kote.webp',
   },
   {
     id: 'waz-men-kaeshi-do',
@@ -1200,6 +1226,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'equipment',
     level: 1,
     quizDistractorGroup: 'equipment',
+    image: './images/guide-shinai-parts.webp',
   },
   {
     id: 'eqp-bokuto',

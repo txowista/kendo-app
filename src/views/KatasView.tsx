@@ -9,6 +9,8 @@ import {
   EyeOff,
   HelpCircle,
   Sparkles,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import { KATA_COMMON_PROTOCOL, KENDO_KATAS } from '../data/katas';
 import { useKendoStore } from '../store/useKendoStore';
@@ -29,6 +31,8 @@ export const KatasView: React.FC = () => {
   const [revealedCount, setRevealedCount] = useState(1);
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [showSequence, setShowSequence] = useState(true);
+  const [zoomSeqSrc, setZoomSeqSrc] = useState<string | null>(null);
 
   const visibleKatas = useMemo(() => {
     if (filterMode === 'all') return KENDO_KATAS;
@@ -242,6 +246,50 @@ export const KatasView: React.FC = () => {
         ) : (
           /* Step-by-step sequence */
           <div className="space-y-2.5">
+            {!blindMode && selectedKata.sequenceImage && (
+              <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowSequence((v) => !v)}
+                  className="flex w-full items-center justify-between px-4 py-3 text-left"
+                >
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">
+                      Secuencia completa paso a paso
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      Hakama negra = Uchidachi · Hakama blanca = Shidachi (tú)
+                    </div>
+                  </div>
+                  {showSequence ? (
+                    <ChevronUp className="h-4 w-4 text-slate-400" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-slate-400" />
+                  )}
+                </button>
+
+                {showSequence && (
+                  <div className="border-t border-slate-100 p-3">
+                    <button
+                      type="button"
+                      onClick={() => setZoomSeqSrc(selectedKata.sequenceImage!)}
+                      className="block w-full rounded-xl border border-slate-100 bg-white p-2 text-center hover:border-indigo-300"
+                    >
+                      <img
+                        src={selectedKata.sequenceImage}
+                        alt={`Secuencia ${selectedKata.japaneseName}`}
+                        loading="lazy"
+                        className="mx-auto max-h-[440px] w-full object-contain"
+                      />
+                      <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-indigo-600">
+                        <ZoomIn className="h-3 w-3" />
+                        Toca para ampliar
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             {selectedKata.steps.map((step, idx) => {
               const hidden = blindMode && idx >= revealedCount;
               if (hidden) {
@@ -320,6 +368,36 @@ export const KatasView: React.FC = () => {
             ))}
           </ul>
         </div>
+
+        {zoomSeqSrc && (
+          <div
+            onClick={() => setZoomSeqSrc(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg rounded-3xl bg-white p-4 shadow-xl"
+            >
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-sm font-extrabold text-slate-900">
+                  {selectedKata.japaneseName} · Secuencia
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomSeqSrc(null)}
+                  className="rounded-xl bg-slate-100 p-1.5 text-slate-600"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <img
+                src={zoomSeqSrc}
+                alt={selectedKata.japaneseName}
+                className="mx-auto max-h-[84vh] w-full rounded-2xl object-contain"
+              />
+            </div>
+          </div>
+        )}
       </div>
     );
   }
