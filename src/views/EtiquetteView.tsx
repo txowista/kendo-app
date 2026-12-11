@@ -1,12 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Circle, ChevronDown, ChevronUp } from 'lucide-react';
 import { ETIQUETTE_GUIDES } from '../data/etiquette';
 import { SpeakButton } from '../components/SpeakButton';
 import { BoguDiagram, ShinaiDiagram } from '../components/diagrams/ShinaiBoguDiagram';
+import { GearTyingGuide } from '../components/diagrams/GearTyingGuide';
 
-export const EtiquetteView: React.FC = () => {
-  const [openId, setOpenId] = useState<string>(ETIQUETTE_GUIDES[0].id);
+interface EtiquetteViewProps {
+  initialGuideId?: string;
+  guideKey?: number;
+}
+
+export const EtiquetteView: React.FC<EtiquetteViewProps> = ({
+  initialGuideId,
+  guideKey = 0,
+}) => {
+  const [openId, setOpenId] = useState<string>(
+    initialGuideId ?? ETIQUETTE_GUIDES[0].id
+  );
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (initialGuideId) {
+      setOpenId(initialGuideId);
+    }
+  }, [initialGuideId, guideKey]);
 
   const toggleCheck = (key: string) => {
     setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -66,6 +83,7 @@ export const EtiquetteView: React.FC = () => {
                   )}
                   {guide.diagram === 'shinai' && <ShinaiDiagram />}
                   {guide.diagram === 'bogu' && <BoguDiagram />}
+                  {guide.diagram === 'gear-tying' && <GearTyingGuide />}
                   {guide.steps.map((step, idx) => {
                     const key = `${guide.id}-${idx}`;
                     const done = Boolean(checked[key]);

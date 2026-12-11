@@ -1,13 +1,26 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Search, Sparkles, X } from 'lucide-react';
 import { KENDO_TERMS, TERM_CATEGORY_LABELS } from '../data/terms';
 import { useKendoStore } from '../store/useKendoStore';
 import { SpeakButton } from '../components/SpeakButton';
 import { FootworkDiagram } from '../components/diagrams/FootworkDiagram';
+import { KamaeGallery } from '../components/visuals/KamaeGallery';
+import { KirikaeshiGuide } from '../components/diagrams/KirikaeshiGuide';
 import type { TermCategory, TermLevel } from '../types';
 
-export const DojoView: React.FC = () => {
+export type DojoSection = 'dictionary' | 'kamae' | 'kirikaeshi';
+
+interface DojoViewProps {
+  initialSection?: DojoSection;
+  sectionKey?: number;
+}
+
+export const DojoView: React.FC<DojoViewProps> = ({
+  initialSection = 'dictionary',
+  sectionKey = 0,
+}) => {
   const { state } = useKendoStore();
+  const [section, setSection] = useState<DojoSection>(initialSection);
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<'all' | TermLevel>('all');
   const [catFilter, setCatFilter] = useState<'all' | TermCategory>('all');
@@ -15,6 +28,10 @@ export const DojoView: React.FC = () => {
   const [zoomImage, setZoomImage] = useState<{ src: string; alt: string } | null>(
     null
   );
+
+  useEffect(() => {
+    setSection(initialSection);
+  }, [initialSection, sectionKey]);
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,12 +53,43 @@ export const DojoView: React.FC = () => {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-          Diccionario del Dojo
+          Dojo · Diccionario y Guías
         </h1>
         <p className="text-xs text-slate-500">
-          Palabra ↔ Qué haces exactamente cuando el sensei la pide.
+          Palabra ↔ Qué haces en clase, galería de las 5 guardias y Kirikaeshi visual.
         </p>
       </div>
+
+      {/* Section tabs */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-200/70 p-1">
+        {(
+          [
+            ['dictionary', 'Diccionario'],
+            ['kamae', '5 Guardias'],
+            ['kirikaeshi', 'Kirikaeshi'],
+          ] as [DojoSection, string][]
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setSection(k)}
+            className={`rounded-xl py-2 text-xs font-bold transition ${
+              section === k
+                ? 'bg-white text-indigo-700 shadow-sm'
+                : 'text-slate-600'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {section === 'kamae' ? (
+        <KamaeGallery />
+      ) : section === 'kirikaeshi' ? (
+        <KirikaeshiGuide />
+      ) : (
+        <>
 
       {/* Collapsible Formula Cheat Sheet */}
       <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/70">
@@ -256,6 +304,8 @@ export const DojoView: React.FC = () => {
           </div>
         )}
       </div>
+        </>
+      )}
 
       {/* Tap-to-zoom modal */}
       {zoomImage && (

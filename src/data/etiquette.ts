@@ -58,6 +58,37 @@ export const ETIQUETTE_GUIDES: EtiquetteGuide[] = [
     ],
   },
   {
+    id: 'gear-tying',
+    diagram: 'gear-tying',
+    title: 'Cómo atarse Kendōgi, Hakama y Bōgu (paso a paso visual)',
+    japaneseTitle: '着装 · 紐の結び方',
+    subtitle: 'Solapas, cintas delanteras/traseras de Hakama, Tenugui, Men y Dō',
+    when: 'Antes de salir al tatami y al oír "Men-tsuke!"',
+    steps: [
+      {
+        title: 'Kendōgi: solapa izquierda siempre encima',
+        command: 'Kendōgi',
+        kana: 'けんどうぎ',
+        detail:
+          'Ata primero el cordón interior y cruza el lado izquierdo sobre el derecho.',
+      },
+      {
+        title: 'Hakama: cintas delanteras → Koshi-ita → cintas traseras',
+        command: 'Hakama',
+        kana: 'はかま',
+        detail:
+          'Cruza las cintas delanteras por detrás, encaja la lengüeta Hera del Koshi-ita y ata las cintas traseras delante en lazo plano.',
+      },
+      {
+        title: 'Tenugui y Men-himo',
+        command: 'Men-tsuke!',
+        kana: 'めんつけ',
+        detail:
+          'Recoge el pelo con el Tenugui, encaja la barbilla en el Men y pasa los cordones rectos por la mitad de la rejilla para atar detrás.',
+      },
+    ],
+  },
+  {
     id: 'shinai-carry',
     image: './images/shinai-carry.webp',
     title: 'Cómo llevar el Shinai (Sage-tō y Tai-tō)',

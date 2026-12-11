@@ -7,8 +7,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { KendoProvider, useKendoStore } from './store/useKendoStore';
-import { TrainView } from './views/TrainView';
-import { DojoView } from './views/DojoView';
+import { TrainView, type VisualGuideTarget } from './views/TrainView';
+import { DojoView, type DojoSection } from './views/DojoView';
 import { KatasView } from './views/KatasView';
 import { EtiquetteView } from './views/EtiquetteView';
 import { applyPwaUpdate, subscribePwaUpdate } from './utils/pwaUpdate';
@@ -31,8 +31,30 @@ const AppShell: React.FC = () => {
   const { toast } = useKendoStore();
   const [tab, setTab] = useState<MainTab>('train');
   const [needRefresh, setNeedRefresh] = useState(false);
+  const [dojoSection, setDojoSection] = useState<DojoSection>('dictionary');
+  const [dojoKey, setDojoKey] = useState(0);
+  const [etiquetteGuideId, setEtiquetteGuideId] = useState<string | undefined>(
+    undefined
+  );
+  const [etiquetteKey, setEtiquetteKey] = useState(0);
 
   useEffect(() => subscribePwaUpdate(setNeedRefresh), []);
+
+  const handleOpenVisualGuide = (target: VisualGuideTarget) => {
+    if (target === 'kamae') {
+      setDojoSection('kamae');
+      setDojoKey((k) => k + 1);
+      setTab('dojo');
+    } else if (target === 'kirikaeshi') {
+      setDojoSection('kirikaeshi');
+      setDojoKey((k) => k + 1);
+      setTab('dojo');
+    } else if (target === 'gear-tying') {
+      setEtiquetteGuideId('gear-tying');
+      setEtiquetteKey((k) => k + 1);
+      setTab('etiquette');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -98,10 +120,19 @@ const AppShell: React.FC = () => {
         )}
 
         <main className="mx-auto max-w-2xl px-4 pb-24 pt-5 md:pb-10">
-          {tab === 'train' && <TrainView />}
-          {tab === 'dojo' && <DojoView />}
+          {tab === 'train' && (
+            <TrainView onOpenVisualGuide={handleOpenVisualGuide} />
+          )}
+          {tab === 'dojo' && (
+            <DojoView initialSection={dojoSection} sectionKey={dojoKey} />
+          )}
           {tab === 'katas' && <KatasView />}
-          {tab === 'etiquette' && <EtiquetteView />}
+          {tab === 'etiquette' && (
+            <EtiquetteView
+              initialGuideId={etiquetteGuideId}
+              guideKey={etiquetteKey}
+            />
+          )}
         </main>
       </div>
 

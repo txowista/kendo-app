@@ -18,7 +18,13 @@ import { FlashcardsGame } from '../components/games/FlashcardsGame';
 
 type ActiveGame = 'reflex' | 'counting' | 'sensei' | 'flashcards' | null;
 
-export const TrainView: React.FC = () => {
+export type VisualGuideTarget = 'kamae' | 'kirikaeshi' | 'gear-tying';
+
+interface TrainViewProps {
+  onOpenVisualGuide?: (target: VisualGuideTarget) => void;
+}
+
+export const TrainView: React.FC<TrainViewProps> = ({ onOpenVisualGuide }) => {
   const { state, setPreferences, resetProgress } = useKendoStore();
   const [activeGame, setActiveGame] = useState<ActiveGame>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -90,6 +96,32 @@ export const TrainView: React.FC = () => {
             className="h-36 w-full object-contain sm:h-40"
           />
         </div>
+
+        {onOpenVisualGuide && (
+          <div className="mt-3 grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              onClick={() => onOpenVisualGuide('kamae')}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60"
+            >
+              🥋 5 Guardias
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenVisualGuide('gear-tying')}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60"
+            >
+              🪢 Atar equipo
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenVisualGuide('kirikaeshi')}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60"
+            >
+              ⚔️ Kirikaeshi
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Compact stats bar */}

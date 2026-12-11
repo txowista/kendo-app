@@ -94,7 +94,7 @@ export interface EtiquetteGuide {
   steps: EtiquetteStep[];
   tips?: string[];
   image?: string;
-  diagram?: 'shinai' | 'bogu';
+  diagram?: 'shinai' | 'bogu' | 'gear-tying';
 }
 
 export interface MasteryEntry {

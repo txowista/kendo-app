@@ -329,7 +329,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
-    image: './images/shinai-carry.webp',
+    image: './images/shinai-sageto.webp',
   },
   {
     id: 'ord-taito',
@@ -342,7 +342,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'orders',
     level: 1,
     quizDistractorGroup: 'order',
-    image: './images/shinai-carry.webp',
+    image: './images/shinai-taito.webp',
   },
 
   // ==================== FOOTWORK (Level 1) ====================
@@ -711,7 +711,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
-    image: './images/kamae-hasso-waki.webp',
+    image: './images/kamae-hasso.webp',
   },
   {
     id: 'kam-waki',
@@ -724,7 +724,7 @@ export const KENDO_TERMS: KendoTerm[] = [
     category: 'kamae_targets',
     level: 2,
     quizDistractorGroup: 'kamae',
-    image: './images/kamae-hasso-waki.webp',
+    image: './images/kamae-waki.webp',
   },
 
   // ==================== DRILLS (Level 1-2) ====================
